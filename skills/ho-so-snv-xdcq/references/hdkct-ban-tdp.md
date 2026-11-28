@@ -17,7 +17,7 @@
 
 ## 3. Số liệu sắp xếp
 - Toàn tỉnh: **2.233 → 1.394** bản/tiểu khu/TDP (giảm 839); 300.518 hộ; 1.397.714 nhân khẩu (Phụ lục II). 75 xã, phường (67 xã, 8 phường; 13 xã biên giới).
-- Chi tiết từng xã/phường chưa lưu: cần mở file gốc "BIỂU TỔNG 1394".
+- Số bản/TDP và người HĐKCT từng xã/phường trước, sau sắp xếp: xem `so-lieu-xa-phuong-2026.md` (cập nhật 28/11/2026). Số hộ, nhân khẩu từng bản vẫn cần file gốc "BIỂU TỔNG 1394".
 
 ## 4. Chuỗi lịch sử (đã hết hiệu lực)
 - NĐ 121/2003 → NQ 60/2004 (10/12/2004) + QĐ 181/2004/QĐ-UB.
