@@ -1,0 +1,929 @@
+{
+ "_meta": {
+  "version": "1.0.0-vi",
+  "lang": "vi",
+  "updated": "2026-10-21",
+  "include_en": [
+   "words"
+  ],
+  "notes": "Bộ dấu hiệu giọng AI cho tiếng Việt, dùng bởi scripts/tells.py khi văn bản là tiếng Việt. Gộp từ 12 nhóm dấu hiệu của skill kiem-tra-content-ai (Thuỷ Lực Bùi) và cấu trúc bộ dấu hiệu gốc của How to AI. Mức 1 = nhẹ (đứng một mình không sao), 2 = dấu hiệu thường gặp, 3 = dấu hiệu rõ. Cụm từ khớp theo đầu từ, cấu trúc là regex trên chữ thường đã chuẩn hoá kiểu bỏ dấu (hoá = hóa). include_en: gộp thêm danh sách từ tiếng Anh để bắt từ chèn trong bài tiếng Việt. Chỉnh số ở đây, không sửa code.",
+  "credit": "Việt hoá và phát triển bởi Thuỷ Lực Bùi, Vinalink Academy."
+ },
+ "scoring": {
+  "sev_points": {
+   "1": 0.7,
+   "2": 1.5,
+   "3": 2.5
+  },
+  "category_mult": {
+   "words": 1.0,
+   "phrases": 1.0,
+   "openers_closers": 1.2,
+   "structures": 1.3
+  },
+  "floor_words": 60,
+  "scale": 11.0,
+  "bands": [
+   [
+    "Sạch",
+    15
+   ],
+   [
+    "Nhẹ",
+    34
+   ],
+   [
+    "Rõ",
+    59
+   ],
+   [
+    "Nặng",
+    100
+   ]
+  ]
+ },
+ "words": [],
+ "phrases": [
+  {
+   "p": [
+    "trong thời đại số",
+    "trong thời đại công nghệ số",
+    "trong thời đại 4.0",
+    "trong thời đại công nghệ 4.0",
+    "trong kỷ nguyên số",
+    "trong thời đại ngày nay",
+    "trong thời đại hiện nay",
+    "trong bối cảnh hiện nay",
+    "trong bối cảnh không ngừng thay đổi",
+    "trong thế giới hiện đại",
+    "trong xã hội hiện đại",
+    "trong thời buổi hiện nay",
+    "trong kỷ nguyên ai",
+    "trong thời đại ai",
+    "trong kỷ nguyên trí tuệ nhân tạo",
+    "trong thời đại trí tuệ nhân tạo",
+    "trong thế giới không ngừng thay đổi",
+    "trong bối cảnh cạnh tranh ngày càng gay gắt",
+    "trong bối cảnh chuyển đổi số"
+   ],
+   "sev": 3,
+   "fix": "bỏ câu dẫn, vào thẳng ý chính",
+   "why": "Câu mở màn kiểu chatbot, không thêm thông tin nào."
+  },
+  {
+   "p": [
+    "bứt phá doanh thu",
+    "bứt phá doanh số",
+    "bứt phá thành công",
+    "bứt phá mạnh mẽ",
+    "bứt phá"
+   ],
+   "sev": 2,
+   "fix": "nói con số hoặc kết quả cụ thể",
+   "why": "Từ quảng cáo lặp đi lặp lại, người đọc lướt qua."
+  },
+  {
+   "p": [
+    "nâng tầm thương hiệu",
+    "nâng tầm doanh nghiệp",
+    "nâng tầm sự nghiệp",
+    "nâng tầm",
+    "lên một tầm cao mới",
+    "tầm cao mới"
+   ],
+   "sev": 2,
+   "fix": "nói việc gì thay đổi, đo bằng gì",
+   "why": "Hứa hẹn chung chung, không đo được."
+  },
+  {
+   "p": [
+    "chìa khoá thành công",
+    "chìa khoá vàng",
+    "chìa khoá để",
+    "chìa khoá giúp",
+    "bí quyết thành công"
+   ],
+   "sev": 2,
+   "fix": "nói thẳng cách làm",
+   "why": "Ẩn dụ sáo mòn."
+  },
+  {
+   "p": [
+    "thay đổi cuộc chơi",
+    "cuộc cách mạng",
+    "cách mạng hoá",
+    "làm thay đổi hoàn toàn",
+    "định hình lại"
+   ],
+   "sev": 3,
+   "fix": "nói cụ thể cái gì khác trước",
+   "why": "Thổi phồng tầm quan trọng."
+  },
+  {
+   "p": [
+    "mở khoá tiềm năng",
+    "khai phá tiềm năng",
+    "giải phóng tiềm năng",
+    "khơi dậy tiềm năng",
+    "tiềm năng to lớn",
+    "tiềm năng vô hạn"
+   ],
+   "sev": 3,
+   "fix": "nói người đọc làm được việc gì",
+   "why": "Câu hứa rỗng, AI dùng rất nhiều."
+  },
+  {
+   "p": [
+    "giải pháp toàn diện",
+    "giải pháp tối ưu",
+    "giải pháp hoàn hảo",
+    "giải pháp đột phá",
+    "tối ưu vượt trội",
+    "hiệu quả vượt trội",
+    "chất lượng vượt trội",
+    "giá trị vượt trội",
+    "vượt trội"
+   ],
+   "sev": 2,
+   "fix": "nói giải quyết việc gì, tốt hơn bao nhiêu",
+   "why": "Tính từ khen không có bằng chứng."
+  },
+  {
+   "p": [
+    "đột phá"
+   ],
+   "sev": 2,
+   "fix": "nói cái mới là gì",
+   "why": "Từ quảng cáo không có nội dung."
+  },
+  {
+   "p": [
+    "hành trình chuyển đổi",
+    "hành trình khám phá",
+    "hành trình chinh phục",
+    "hành trình"
+   ],
+   "sev": 1,
+   "fix": "gọi đúng tên việc: khoá học, dự án, quá trình",
+   "why": "Ẩn dụ 'hành trình' cho mọi thứ."
+  },
+  {
+   "p": [
+    "người bạn đồng hành",
+    "đồng hành cùng bạn",
+    "đồng hành cùng doanh nghiệp",
+    "sát cánh cùng"
+   ],
+   "sev": 2,
+   "fix": "nói hỗ trợ cụ thể: ai, lúc nào, làm gì",
+   "why": "Lời hứa chung, không kiểm chứng được."
+  },
+  {
+   "p": [
+    "trải nghiệm toàn diện",
+    "trải nghiệm tuyệt vời",
+    "trải nghiệm đẳng cấp",
+    "trải nghiệm khác biệt",
+    "trải nghiệm độc đáo"
+   ],
+   "sev": 2,
+   "fix": "tả một chi tiết người dùng gặp",
+   "why": "Khen trải nghiệm mà không tả trải nghiệm."
+  },
+  {
+   "p": [
+    "nền tảng vững chắc",
+    "bước đệm vững chắc",
+    "bệ phóng",
+    "tạo nền tảng cho",
+    "tạo tiền đề cho",
+    "đặt nền móng cho"
+   ],
+   "sev": 2,
+   "fix": "cắt, hoặc nói kết quả tiếp theo là gì",
+   "why": "Đuôi câu phân tích hời hợt."
+  },
+  {
+   "p": [
+    "hiện đại và tiên tiến",
+    "phong phú và đa dạng",
+    "đa dạng và phong phú",
+    "sâu sắc và toàn diện",
+    "nhanh chóng và hiệu quả",
+    "đơn giản và hiệu quả",
+    "chuyên nghiệp và tận tâm",
+    "uy tín và chất lượng"
+   ],
+   "sev": 2,
+   "fix": "giữ một từ, thay bằng chi tiết",
+   "why": "Cặp tính từ đôi, kiểu tờ rơi."
+  },
+  {
+   "p": [
+    "nỗ lực không ngừng",
+    "không ngừng nỗ lực",
+    "không ngừng cải tiến",
+    "không ngừng phát triển",
+    "không ngừng đổi mới",
+    "không ngừng nâng cao"
+   ],
+   "sev": 2,
+   "fix": "nói đã làm gì, khi nào",
+   "why": "Cam kết chung chung."
+  },
+  {
+   "p": [
+    "tự hào mang đến",
+    "tự hào là",
+    "tự hào sở hữu",
+    "hân hạnh mang đến",
+    "mang đến cho bạn",
+    "mang lại giá trị",
+    "mang đến giá trị"
+   ],
+   "sev": 2,
+   "fix": "nói bạn nhận được gì cụ thể",
+   "why": "Giọng thông cáo báo chí."
+  },
+  {
+   "p": [
+    "sở hữu đội ngũ",
+    "sở hữu"
+   ],
+   "sev": 2,
+   "fix": "dùng 'có'",
+   "why": "Né động từ đơn giản 'có'."
+  },
+  {
+   "p": [
+    "đóng vai trò quan trọng",
+    "đóng vai trò then chốt",
+    "đóng vai trò cốt lõi",
+    "đóng vai trò chủ chốt",
+    "đóng vai trò như",
+    "giữ vai trò quan trọng",
+    "đảm nhận vai trò",
+    "thực hiện chức năng"
+   ],
+   "sev": 2,
+   "fix": "dùng 'là' hoặc nói nó làm gì",
+   "why": "Né hệ từ 'là', câu dài mà ít ý."
+  },
+  {
+   "p": [
+    "được xem như là",
+    "được xem là",
+    "được coi là một",
+    "được ví như"
+   ],
+   "sev": 1,
+   "fix": "dùng 'là'",
+   "why": "Né hệ từ 'là'."
+  },
+  {
+   "p": [
+    "là minh chứng cho",
+    "minh chứng rõ nét",
+    "minh chứng cho",
+    "phản ánh rõ nét",
+    "phản ánh xu hướng",
+    "phản ánh sự",
+    "khẳng định vị thế",
+    "khẳng định vị thế của"
+   ],
+   "sev": 2,
+   "fix": "cắt, giữ số liệu và so sánh thật",
+   "why": "Phân tích hời hợt, gắn ý nghĩa to tát cho việc nhỏ."
+  },
+  {
+   "p": [
+    "góp phần vào sự phát triển",
+    "góp phần thúc đẩy",
+    "góp phần nâng cao",
+    "góp phần không nhỏ",
+    "góp phần quan trọng",
+    "góp phần tạo nên"
+   ],
+   "sev": 2,
+   "fix": "cắt, hoặc nói đóng góp đo được",
+   "why": "Đuôi câu 'góp phần', AI hay dùng để kéo dài câu."
+  },
+  {
+   "p": [
+    "mở ra cơ hội",
+    "mở ra kỷ nguyên mới",
+    "mở ra chương mới",
+    "mở ra hướng đi mới",
+    "mở ra cánh cửa",
+    "kỷ nguyên mới",
+    "làn sóng mới",
+    "xu hướng tất yếu"
+   ],
+   "sev": 2,
+   "fix": "nói cơ hội cụ thể là gì",
+   "why": "Thổi phồng tầm quan trọng."
+  },
+  {
+   "p": [
+    "nhấn mạnh tầm quan trọng",
+    "cho thấy tầm quan trọng",
+    "tầm quan trọng của việc",
+    "không thể thiếu",
+    "không thể phủ nhận",
+    "không thể phủ nhận rằng",
+    "không ai có thể phủ nhận",
+    "điều không thể bàn cãi"
+   ],
+   "sev": 2,
+   "fix": "nói thẳng ý, bỏ câu khẳng định",
+   "why": "Tăng trọng lượng câu mà không thêm bằng chứng."
+  },
+  {
+   "p": [
+    "thách thức và cơ hội",
+    "cơ hội và thách thức",
+    "vừa là thách thức vừa là cơ hội"
+   ],
+   "sev": 2,
+   "fix": "nói một thách thức cụ thể",
+   "why": "Cặp từ khuôn mẫu của bài phân tích AI."
+  },
+  {
+   "p": [
+    "phát triển bền vững",
+    "tăng trưởng bền vững"
+   ],
+   "sev": 1,
+   "fix": "giữ khi đúng nghĩa, nếu không thì cắt",
+   "why": "Từ khoá trang trí."
+  },
+  {
+   "p": [
+    "một cách hiệu quả",
+    "một cách toàn diện",
+    "một cách nhanh chóng",
+    "một cách dễ dàng",
+    "một cách tối ưu",
+    "một cách bền vững",
+    "một cách chuyên nghiệp",
+    "một cách mạnh mẽ",
+    "một cách rõ ràng",
+    "một cách chủ động",
+    "một cách tự nhiên",
+    "một cách sâu sắc",
+    "một cách thông minh",
+    "một cách liền mạch"
+   ],
+   "sev": 1,
+   "fix": "bỏ 'một cách', dùng thẳng tính từ, hoặc cắt",
+   "why": "Trạng từ 'một cách + tính từ' là dấu hiệu dịch máy và AI rất rõ."
+  },
+  {
+   "p": [
+    "nâng cao hiệu quả",
+    "tối ưu hoá hiệu quả",
+    "tối đa hoá hiệu quả",
+    "tối ưu hoá quy trình",
+    "nâng cao năng suất"
+   ],
+   "sev": 1,
+   "fix": "nói tăng bao nhiêu, ở khâu nào",
+   "why": "Mục tiêu chung, không đo được."
+  },
+  {
+   "p": [
+    "hệ sinh thái",
+    "đỉnh cao",
+    "đẳng cấp",
+    "hàng đầu",
+    "số 1",
+    "tốt nhất thị trường"
+   ],
+   "sev": 1,
+   "fix": "chỉ giữ khi có bằng chứng",
+   "why": "So sánh nhất không có nguồn."
+  },
+  {
+   "p": [
+    "liền mạch",
+    "mạnh mẽ",
+    "vượt bậc",
+    "ấn tượng"
+   ],
+   "sev": 1,
+   "fix": "thay bằng chi tiết đo được",
+   "why": "Tính từ AI hay rải đều bài."
+  },
+  {
+   "p": [
+    "thực tế cho thấy",
+    "người ta thường",
+    "ai cũng biết",
+    "như chúng ta đã biết",
+    "rõ ràng là",
+    "hiển nhiên là"
+   ],
+   "sev": 2,
+   "fix": "ghi nguồn, hoặc nói từ trải nghiệm của chính bạn",
+   "why": "Quy chụp không nguồn."
+  },
+  {
+   "p": [
+    "theo nhiều chuyên gia",
+    "theo các chuyên gia",
+    "nhiều chuyên gia cho rằng",
+    "các chuyên gia cho rằng",
+    "các nghiên cứu chỉ ra",
+    "nhiều nghiên cứu chỉ ra",
+    "nghiên cứu cho thấy",
+    "các nghiên cứu cho thấy",
+    "theo nhiều nghiên cứu",
+    "theo thống kê"
+   ],
+   "sev": 3,
+   "fix": "ghi tên nguồn thật, hoặc bỏ câu đó",
+   "why": "Tạo cảm giác có bằng chứng mà không có nguồn."
+  },
+  {
+   "p": [
+    "điều quan trọng là",
+    "điều cần thiết là",
+    "cần lưu ý rằng",
+    "điều đáng chú ý là",
+    "điều đáng nói là",
+    "cần phải nhấn mạnh rằng",
+    "không thể không nhắc đến",
+    "điều thú vị là"
+   ],
+   "sev": 2,
+   "fix": "nói thẳng điều đó",
+   "why": "Câu dẫn báo trước thay vì nói luôn."
+  },
+  {
+   "p": [
+    "hãy cùng tìm hiểu",
+    "hãy cùng khám phá",
+    "cùng khám phá",
+    "cùng tìm hiểu",
+    "chúng ta sẽ khám phá",
+    "chúng ta sẽ cùng",
+    "hãy đi sâu vào",
+    "đi sâu vào",
+    "cùng điểm qua",
+    "hãy cùng điểm qua",
+    "không để bạn phải chờ lâu",
+    "bây giờ hãy cùng",
+    "sau đây là",
+    "bài viết dưới đây"
+   ],
+   "sev": 2,
+   "fix": "xoá câu dẫn, vào thẳng nội dung",
+   "why": "Báo trước sẽ làm gì thay vì làm luôn."
+  },
+  {
+   "p": [
+    "chúng tôi cam kết",
+    "chúng tôi tự hào",
+    "chúng tôi luôn nỗ lực",
+    "chúng tôi tin rằng",
+    "chúng tôi luôn đặt",
+    "với sứ mệnh",
+    "với tầm nhìn"
+   ],
+   "sev": 2,
+   "fix": "nói đã làm gì cho khách",
+   "why": "Câu sứ mệnh kiểu thông cáo."
+  },
+  {
+   "p": [
+    "có thể sẽ",
+    "có lẽ có thể",
+    "dường như có thể",
+    "phần nào đó",
+    "ở một mức độ nào đó"
+   ],
+   "sev": 1,
+   "fix": "chọn một từ rào đón, hoặc khẳng định",
+   "why": "Rào đón chồng rào đón."
+  },
+  {
+   "p": [
+    "không chỉ đơn thuần là",
+    "không đơn thuần là",
+    "không chỉ đơn giản là",
+    "hơn cả một",
+    "hơn cả là"
+   ],
+   "sev": 2,
+   "fix": "nói nó là gì",
+   "why": "Họ hàng của 'không chỉ... mà còn'."
+  }
+ ],
+ "openers_closers": [
+  {
+   "p": [
+    "dưới đây là",
+    "chắc chắn rồi",
+    "tuyệt vời!",
+    "tuyệt vời,",
+    "câu hỏi rất hay",
+    "câu hỏi hay",
+    "rất vui được hỗ trợ",
+    "rất sẵn lòng",
+    "đây là bài viết",
+    "đây là phiên bản"
+   ],
+   "sev": 3,
+   "fix": "xoá câu dẫn, chỉ giao nội dung",
+   "why": "Câu mở đầu của chatbot lọt vào bài.",
+   "where": "start"
+  },
+  {
+   "p": [
+    "bạn có bao giờ tự hỏi",
+    "bạn đã bao giờ tự hỏi",
+    "bạn có biết rằng",
+    "bạn đã bao giờ",
+    "hãy tưởng tượng",
+    "thử tưởng tượng",
+    "hôm nay chúng ta sẽ",
+    "trong bài viết này",
+    "bài viết này sẽ",
+    "hôm nay mình sẽ chia sẻ"
+   ],
+   "sev": 2,
+   "fix": "mở bằng một quan sát hoặc chi tiết thật",
+   "why": "Mở bài khuôn mẫu.",
+   "where": "start"
+  },
+  {
+   "p": [
+    "hy vọng bài viết",
+    "hi vọng bài viết",
+    "hy vọng những chia sẻ",
+    "hi vọng những chia sẻ",
+    "hy vọng thông tin",
+    "chúc bạn thành công",
+    "chúc các bạn thành công",
+    "chúc bạn áp dụng thành công",
+    "tóm lại",
+    "nói tóm lại",
+    "tổng kết lại",
+    "kết luận",
+    "nhìn chung",
+    "có thể thấy",
+    "như vậy, có thể thấy",
+    "qua đó có thể thấy"
+   ],
+   "sev": 2,
+   "fix": "kết bằng một hành động cụ thể hoặc một câu hỏi mở",
+   "why": "Kết bài tóm tắt lại điều vừa nói.",
+   "where": "end"
+  },
+  {
+   "p": [
+    "còn chần chờ gì nữa",
+    "còn chần chừ gì nữa",
+    "đừng bỏ lỡ",
+    "đừng chần chừ",
+    "hãy bắt đầu ngay hôm nay",
+    "hãy hành động ngay",
+    "bạn đã sẵn sàng chưa",
+    "bạn đã sẵn sàng",
+    "nhanh tay đăng ký",
+    "số lượng có hạn",
+    "cơ hội có một không hai"
+   ],
+   "sev": 2,
+   "fix": "nói rõ bước tiếp theo: 'Đăng ký tại link dưới, lớp mở 15/11'",
+   "why": "Lời kêu gọi kiểu tờ rơi.",
+   "where": "end"
+  },
+  {
+   "p": [
+    "nếu bạn có bất kỳ câu hỏi nào",
+    "đừng ngần ngại liên hệ",
+    "đừng ngần ngại",
+    "đừng ngại liên hệ",
+    "hãy để lại bình luận",
+    "hãy chia sẻ suy nghĩ của bạn"
+   ],
+   "sev": 1,
+   "fix": "ghi kênh liên hệ cụ thể, hoặc cắt",
+   "why": "Câu kết email mẫu.",
+   "where": "end"
+  },
+  {
+   "p": [
+    "kính gửi quý khách hàng",
+    "kính gửi quý khách",
+    "thân gửi quý khách hàng"
+   ],
+   "sev": 1,
+   "fix": "dùng tên người nhận",
+   "why": "Chào hỏi kiểu trộn thư.",
+   "where": "start"
+  }
+ ],
+ "structures": [
+  {
+   "id": "khong_chi_ma_con",
+   "re": "\\bkhông\\s+(?:chỉ|những)\\s+(?:là\\s+)?[^.!?\\n]{2,120}?\\bmà\\s+còn\\b",
+   "sev": 3,
+   "fix": "nói thẳng ý chính, bỏ vế 'không chỉ'",
+   "why": "Cấu trúc 'không chỉ... mà còn' là nhịp quen thuộc nhất của AI tiếng Việt.",
+   "label": "'không chỉ... mà còn'"
+  },
+  {
+   "id": "khong_phai_ma_la",
+   "re": "\\bkhông\\s+phải\\s+(?:là\\s+)?[^.!?\\n]{2,100}?,?\\s+mà\\s+là\\b",
+   "sev": 3,
+   "fix": "nói nó là gì, bỏ vế phủ định",
+   "why": "Phủ nhận một điều không ai nói, rồi mới nói ý thật.",
+   "label": "'không phải X mà là Y'"
+  },
+  {
+   "id": "khong_phai_tach_cau",
+   "re": "\\b(?:đây|điều này|đó)\\s+không\\s+(?:phải\\s+)?(?:chỉ\\s+)?(?:là\\s+)?[^.!?\\n]{2,80}[.!]\\s+(?:đó|đây|nó)\\s+là\\b",
+   "sev": 3,
+   "fix": "nói nó là gì",
+   "why": "Phiên bản hai câu của 'không phải X mà là Y'.",
+   "label": "phủ định tách hai câu"
+  },
+  {
+   "id": "du_ban_la",
+   "re": "\\b(?:dù|cho\\s+dù|bất\\s+kể|dẫu)\\s+bạn\\s+(?:là|đang)\\b[^.!?\\n]{2,90}?\\bhay\\b",
+   "sev": 3,
+   "fix": "nói rõ một người đọc bạn nhắm tới",
+   "why": "Câu lấy lòng mọi đối tượng: 'Dù bạn là người mới hay chuyên gia'.",
+   "label": "'dù bạn là X hay Y'"
+  },
+  {
+   "id": "tu_x_den_y",
+   "re": "(?:^|[.!?]\\s+)(?P<hit>từ\\s+[^,.!?\\n]{2,40}\\s+(?:cho\\s+)?(?:đến|tới)\\s+[^,.!?\\n]{2,40},)",
+   "sev": 1,
+   "fix": "nêu đúng trường hợp bạn nói tới",
+   "why": "Mở câu quét rộng 'Từ X đến Y,'.",
+   "label": "'từ X đến Y,'"
+  },
+  {
+   "id": "duoi_phan_tich",
+   "re": ",\\s+(?:qua\\s+đó\\s+|từ\\s+đó\\s+|nhờ\\s+đó\\s+|đồng\\s+thời\\s+)?(?P<hit>góp\\s+phần|tạo\\s+nền\\s+tảng|tạo\\s+tiền\\s+đề|phản\\s+ánh|khẳng\\s+định|minh\\s+chứng|mở\\s+ra|thể\\s+hiện\\s+rõ|cho\\s+thấy\\s+rõ|nhấn\\s+mạnh|giúp\\s+nâng\\s+cao)\\b",
+   "sev": 2,
+   "fix": "kết câu ở đó, hoặc viết câu mới có chủ ngữ",
+   "why": "Đuôi câu bình luận thêm, không thêm dữ kiện.",
+   "label": "đuôi câu phân tích hời hợt"
+  },
+  {
+   "id": "tu_hoi_tu_dap",
+   "re": "(?:^|[.!?]\\s+)(?P<hit>(?:kết\\s+quả|bí\\s+mật|bí\\s+quyết|điều\\s+bất\\s+ngờ|sự\\s+thật|điểm\\s+mấu\\s+chốt|câu\\s+trả\\s+lời|lý\\s+do|vấn\\s+đề|điều\\s+gì\\s+xảy\\s+ra)(?:\\s+là\\s+gì|\\s+ra\\s+sao|\\s+thế\\s+nào|\\s+nằm\\s+ở\\s+đâu|\\s+là)?\\s*\\?)",
+   "sev": 3,
+   "fix": "đưa đáp án luôn, bỏ câu hỏi treo",
+   "why": "Tự hỏi tự trả lời để tạo kịch tính.",
+   "label": "tự hỏi tự trả lời"
+  },
+  {
+   "id": "cau_hoi_chuyen_y",
+   "re": "\\b(?:nghe\\s+(?:có\\s+)?quen\\s+không|tại\\s+sao\\s+(?:điều\\s+này|việc\\s+này)\\s+(?:lại\\s+)?quan\\s+trọng|điều\\s+này\\s+có\\s+nghĩa\\s+là\\s+gì|vậy\\s+giải\\s+pháp\\s+là\\s+gì|vậy\\s+làm\\s+sao\\s+để)\\s*\\?",
+   "sev": 2,
+   "fix": "nói thẳng",
+   "why": "Câu hỏi tu từ dùng làm câu chuyển ý.",
+   "label": "câu hỏi tu từ chuyển ý"
+  },
+  {
+   "id": "nhu_cau_tuyen_bo",
+   "re": "\\b(?:sự\\s+thật\\s+là|thực\\s+tế\\s+là|điều\\s+quan\\s+trọng\\s+nhất\\s+là|đây\\s+là\\s+điều\\s+(?:mà\\s+)?(?:ít\\s+ai|không\\s+ai|bạn\\s+cần))\\s*:",
+   "sev": 2,
+   "fix": "nói luôn, bỏ phần dạo đầu",
+   "why": "Báo trước rằng sắp có ý quan trọng.",
+   "label": "dạo đầu trước ý chính"
+  },
+  {
+   "id": "hua_danh_sach",
+   "re": "\\b(?:dưới\\s+đây\\s+là|sau\\s+đây\\s+là|đây\\s+là)\\s+(?:\\d+|một\\s+số|những|vài|các|ba|bốn|năm|sáu|bảy|tám|chín|mười)\\s+(?:cách|bí\\s+quyết|mẹo|bước|lý\\s+do|chiến\\s+lược|sai\\s+lầm|bài\\s+học|điều|tips?)\\b",
+   "sev": 1,
+   "fix": "liệt kê luôn",
+   "why": "Câu hứa danh sách kiểu blog mẫu.",
+   "label": "hứa danh sách"
+  },
+  {
+   "id": "bo_ba",
+   "re": "(?<![\\w])[^\\W\\d_]+(?:\\s[^\\W\\d_]+){0,2},\\s[^\\W\\d_]+(?:\\s[^\\W\\d_]+){0,2},?\\s(?:và|hoặc|hay)\\s[^\\W\\d_]+(?:\\s[^\\W\\d_]+){0,2}(?![\\w])",
+   "sev": 1,
+   "fix": "giữ hai ý, hoặc một",
+   "why": "Một bộ ba mỗi bài là bình thường, bộ ba ở mọi đoạn là dấu vân tay AI.",
+   "free": 1,
+   "label": "bộ ba liệt kê"
+  },
+  {
+   "id": "phu_dinh_doan",
+   "re": "(?<![\\w])không\\s+[^\\W\\d_]+(?:\\s[^\\W\\d_]+)?\\.\\s+không\\s+[^\\W\\d_]+(?:\\s[^\\W\\d_]+)?\\.",
+   "sev": 2,
+   "fix": "nói một lần",
+   "why": "Chuỗi phủ định ngắn: 'Không lý thuyết. Không màu mè.'",
+   "label": "chuỗi phủ định ngắn"
+  },
+  {
+   "id": "ba_tu_ngan",
+   "re": "(?<![\\w])[^\\W\\d_]+(?:\\s[^\\W\\d_]+)?\\.\\s+[^\\W\\d_]+(?:\\s[^\\W\\d_]+)?\\.\\s+[^\\W\\d_]+(?:\\s[^\\W\\d_]+)?\\.(?!\\w)",
+   "sev": 2,
+   "fix": "viết thành một câu",
+   "why": "Ba câu một hai chữ: 'Nhanh. Gọn. Hiệu quả.'",
+   "label": "ba câu cụt"
+  },
+  {
+   "id": "cau_menh_lenh_mo",
+   "re": "(?:^|[.!?]\\s+)(?P<hit>bằng\\s+cách\\s+(?:tận\\s+dụng|ứng\\s+dụng|áp\\s+dụng|kết\\s+hợp|tích\\s+hợp|tối\\s+ưu|khai\\s+thác))\\b",
+   "sev": 2,
+   "fix": "mở câu bằng chủ ngữ và hành động",
+   "why": "Mở câu bằng công thức 'Bằng cách tận dụng...'.",
+   "label": "mở câu 'Bằng cách...'"
+  },
+  {
+   "id": "tieu_su_nam_kinh_nghiem",
+   "re": "\\bvới\\s+(?:hơn|trên|gần|khoảng)\\s+\\d+\\s+năm\\s+kinh\\s+nghiệm\\b",
+   "sev": 1,
+   "fix": "ghi số năm kèm việc đã làm",
+   "why": "Công thức tiểu sử.",
+   "label": "công thức tiểu sử"
+  },
+  {
+   "id": "vi_tri_mo_dau_tai",
+   "re": "(?:^|[.!?]\\s+)(?P<hit>tại\\s+[^\\W\\d_][\\w&.'-]*(?:\\s+[^\\W\\d_][\\w&.'-]*){0,3},\\s+chúng\\s+tôi\\s+(?:tin|luôn|cam\\s+kết|tự\\s+hào|hiểu))",
+   "sev": 2,
+   "fix": "nói bạn làm gì",
+   "why": "Câu mở đầu kiểu sứ mệnh doanh nghiệp.",
+   "label": "câu sứ mệnh 'Tại X, chúng tôi...'"
+  },
+  {
+   "id": "bold_term_bullets",
+   "re": "^[ \\t]*(?:[-*+•]|\\d{1,2}[.)])[ \\t]+\\*\\*[^*\\n]{2,60}\\*\\*",
+   "sev": 2,
+   "fix": "viết thành đoạn văn",
+   "why": "Gạch đầu dòng in đậm kiểu câu trả lời chatbot.",
+   "raw": true,
+   "min": 3,
+   "label": "gạch đầu dòng in đậm"
+  },
+  {
+   "id": "plain_term_bullets",
+   "re": "^[ \\t]*(?:[-*+•]|\\d{1,2}[.)])[ \\t]+[^\\W\\d_][^\\n:]{2,40}:[ \\t]+\\S",
+   "sev": 1,
+   "fix": "viết thành đoạn văn",
+   "why": "Gạch đầu dòng dạng 'Nhãn: mô tả'.",
+   "raw": true,
+   "min": 4,
+   "label": "gạch đầu dòng nhãn: mô tả"
+  },
+  {
+   "id": "bold_lead_paragraphs",
+   "re": "^\\*\\*[^*\\n]{2,60}\\*\\*[:.]?[ \\t]+\\S",
+   "sev": 2,
+   "fix": "bỏ phần in đậm mở đoạn",
+   "why": "Mỗi đoạn mở bằng cụm in đậm.",
+   "raw": true,
+   "min": 3,
+   "label": "đoạn mở bằng in đậm"
+  },
+  {
+   "id": "emoji_bullets",
+   "re": "^[ \\t]*[\\U0001F300-\\U0001FAFF☀-➿⭐✅✨]️?[ \\t]+\\S",
+   "sev": 2,
+   "fix": "bỏ emoji đầu dòng",
+   "why": "Emoji dùng thay gạch đầu dòng: dấu hiệu bài copy từ chatbot.",
+   "raw": true,
+   "min": 2,
+   "label": "emoji đầu dòng"
+  },
+  {
+   "id": "heading_in_short_piece",
+   "re": "^[ \\t]{0,3}#{1,6}[ \\t]+\\S",
+   "sev": 1,
+   "fix": "bỏ tiêu đề con",
+   "why": "Bài ngắn không cần tiêu đề con.",
+   "raw": true,
+   "max_words": 450,
+   "label": "tiêu đề trong bài ngắn"
+  }
+ ],
+ "punctuation": [
+  {
+   "id": "em_dash",
+   "label": "dấu gạch dài",
+   "re": "[—―]",
+   "pts_per100": 2.6,
+   "free_per100": 0.0,
+   "fix": "tách thành hai câu, hoặc dùng dấu phẩy, hai chấm, ngoặc đơn",
+   "why": "Dấu hiệu AI rõ nhất, người Việt hiếm khi gõ dấu này."
+  },
+  {
+   "id": "dash_swap",
+   "label": "gạch nối thay gạch dài",
+   "re": "(?<=[^\\W\\d_)\\\"'.,!?%]) (?:-|–|--+) (?=[^\\W\\d_(\\\"'$])",
+   "pts_per100": 1.6,
+   "free_per100": 0.2,
+   "fix": "viết lại câu thay vì đổi dấu",
+   "why": "Gạch nối có cách hai bên đặt đúng chỗ gạch dài vẫn giữ nhịp AI."
+  },
+  {
+   "id": "semicolon",
+   "label": "dấu chấm phẩy",
+   "re": ";",
+   "pts_per100": 1.2,
+   "free_per100": 0.35,
+   "fix": "dùng dấu chấm",
+   "why": "Dấu câu kiểu văn nghị luận, bài mạng xã hội gần như không dùng."
+  },
+  {
+   "id": "ellipsis",
+   "label": "dấu ba chấm",
+   "re": "…|\\.{3,}",
+   "pts_per100": 1.0,
+   "free_per100": 0.3,
+   "fix": "dùng dấu chấm, hoặc cắt",
+   "why": "Kiểu bỏ lửng câu kéo tương tác."
+  },
+  {
+   "id": "exclamation",
+   "label": "dấu chấm than",
+   "re": "!",
+   "pts_per100": 0.8,
+   "free_per100": 1.5,
+   "fix": "giữ tối đa một",
+   "why": "Hào hứng giả tạo."
+  },
+  {
+   "id": "emoji",
+   "label": "emoji",
+   "re": "[\\U0001F300-\\U0001FAFF☀-➿⭐✅✨]",
+   "pts_per100": 0.6,
+   "free_per100": 0.8,
+   "fix": "chỉ giữ emoji có nghĩa",
+   "why": "Trang trí thay cho giọng."
+  },
+  {
+   "id": "bold",
+   "label": "in đậm",
+   "re": "\\*\\*[^*\\n]{1,80}\\*\\*",
+   "pts_per100": 0.4,
+   "free_per100": 1.0,
+   "raw": true,
+   "fix": "để chữ tự nhấn",
+   "why": "In đậm rải khắp đoạn văn trông như slide."
+  },
+  {
+   "id": "hashtag",
+   "label": "hashtag",
+   "re": "(?<![\\w#&])#[^\\W\\d_][\\w]*",
+   "pts_per100": 0.5,
+   "free_per100": 1.0,
+   "fix": "giữ 1 đến 3 hashtag có nghĩa, hoặc bỏ",
+   "why": "Chuỗi hashtag dài cuối bài là dấu hiệu bài AI viết sẵn."
+  }
+ ],
+ "rhythm": {
+  "min_sentences": 5,
+  "full_at_sentences": 12,
+  "sentence_cv": {
+   "ok": 0.5,
+   "pts": 6.0,
+   "fix": "đổi độ dài câu: sau một câu dài là một câu thật ngắn",
+   "why": "Văn AI giữ các câu dài gần bằng nhau, người thật viết lệch hơn."
+  },
+  "paragraph_cv": {
+   "ok": 0.3,
+   "pts": 2.5,
+   "min_paragraphs": 4,
+   "fix": "cho các đoạn dài ngắn khác nhau, đoạn một dòng cũng được",
+   "why": "Đoạn nào cũng dài bằng nhau trông như khuôn mẫu."
+  },
+  "sentence_mean": {
+   "ok": 30.0,
+   "pts_per_word": 0.2,
+   "cap": 3.0,
+   "fix": "tách những câu dài nhất",
+   "why": "Câu trung bình quá dài đọc mệt và cứng."
+  },
+  "opener_share": {
+   "ok": 0.3,
+   "pts": 2.0,
+   "min_sentences": 6,
+   "fix": "đổi từ mở đầu câu",
+   "why": "Một từ mở câu lặp lại khắp bài."
+  },
+  "opener_run": {
+   "ok": 2,
+   "pts_per_extra": 1.0,
+   "cap": 3.0,
+   "fix": "phá chuỗi câu mở đầu giống nhau",
+   "why": "Ba câu liền nhau trở lên mở bằng cùng một từ."
+  },
+  "contractions": {
+   "min_chances": 1000000,
+   "ok_rate": 0.3,
+   "pts": 1.5,
+   "fix": "không áp dụng cho tiếng Việt",
+   "why": "Tiếng Việt không có dạng rút gọn như tiếng Anh."
+  }
+ }
+}
