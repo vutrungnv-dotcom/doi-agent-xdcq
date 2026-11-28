@@ -24,6 +24,7 @@ description: Kho tri thức nền của anh Vũ Ngọc Trung (Trưởng phòng X
 | Phòng XDCQ, KPI, HD 03-HD/TU, CV 1619, kết quả công tác | `references/kpi-phong-xdcq.md` |
 | Hồ sơ họp BCH Đảng ủy hằng tháng (T01–T09/2026) | `references/hop-dang-uy-2026.md` |
 | Dân vận, dân chủ ở cơ sở | `references/dan-van-dan-chu.md` |
+| Số liệu 75 xã, phường: ĐVHC, bản/TDP, người HĐKCT, ĐB HĐND tỉnh/xã, Chủ tịch/PCT UBND xã (bảng từng xã) | `references/so-lieu-xa-phuong-2026.md` |
 
 ## Cập nhật
 Khi anh cung cấp tài liệu mới hoặc nói "cập nhật", sửa đúng file tham chiếu liên quan, ghi ngày cập nhật, đóng gói lại skill giữ nguyên tên `ho-so-snv-xdcq`.
