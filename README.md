@@ -30,7 +30,7 @@ doi-agent-xdcq/
 ├── README.md          # Giới thiệu chung (tệp này)
 ├── CLAUDE.md          # Quy tắc bắt buộc cho mọi agent: văn phong, thể thức
 ├── agents/            # Định nghĩa từng agent (vai trò, phạm vi, đầu vào/đầu ra)
-├── skills/            # Kỹ năng nghiệp vụ dùng chung giữa các agent
+├── skills/            # Kỹ năng nghiệp vụ dùng chung giữa các agent (18 skill, xem skills/README.md)
 ├── mau-van-ban/       # Mẫu văn bản chuẩn thể thức
 │   ├── nd30/          #   Văn bản hành chính (NĐ 30/2020/NĐ-CP)
 │   └── hd05/          #   Văn bản của Đảng (HD 05-HD/VPTW)
@@ -44,6 +44,7 @@ doi-agent-xdcq/
 
 * Mọi sản phẩm do agent tạo ra là **dự thảo tham mưu**, phải được cán bộ phụ trách rà soát trước khi trình ký.
 * **Không đưa tài liệu mật**, thông tin cá nhân nhạy cảm lên kho.
+* Kho có chứa dữ liệu nội bộ của Đảng ủy Sở Nội vụ (cơ cấu tổ chức, phân công báo cáo trong `skills/ho-so-snv-xdcq` và `skills/hop-dang-uy-so-noi-vu`), nên phải để chế độ **Private**.
 * Căn cứ pháp lý phải ghi rõ số, ký hiệu, ngày ban hành, cơ quan ban hành; kiểm tra hiệu lực trước khi viện dẫn.
 
 ## 5. Đầu mối
